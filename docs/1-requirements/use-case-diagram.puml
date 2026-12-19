@@ -2,21 +2,31 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor "Tenant" as T
+actor "Landlord" as L
 
-rectangle "Name of Your System" {
-  usecase "Do Something" as UC1
-  usecase "Do Something Else" as UC2
-  usecase "Do a Third Thing" as UC3
-  usecase "Do a Fourth Thing" as UC4
+rectangle "Apartment Viewings" {
+  usecase "Browse Apartments" as UC1
+  usecase "Request Viewing" as UC2
+  usecase "Cancel Viewing" as UC3
+  usecase "Publish Apartment" as UC4
+  usecase "Confirm Viewing" as UC5
+  usecase "Reject Viewing" as UC6
+  usecase "Complete Viewing" as UC7
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "Calendar Service" as Ext <<system>>
 
-R1 -- UC1
-R1 -- UC2
-R2 -- UC3
-R2 -- UC4
-UC2 -- Ext
+T -- UC1
+T -- UC2
+T -- UC3
+
+L -- UC4
+L -- UC5
+L -- UC6
+L -- UC7
+
+UC5 -- Ext
+UC3 -- Ext
+
 @enduml
