@@ -8,33 +8,41 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Tenant** | Primary, a person | Browse apartments, request and cancel viewings. |
+| **Landlord** | Primary, a person | Publish apartments, confirm, reject and complete viewings. |
+| **Calendar Service** | Supporting, an external system | Synchronize confirmed and cancelled viewing appointments. |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC2 Request Viewing
 
 | Field | Content |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
-| **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Primary actor** | Tenant |
+| **Level** | User goal |
+| **Precondition** | The Tenant is registered and an apartment is published. |
+| **Success guarantee** | A ViewingRequest is stored with the Requested status and associated with the Tenant and the selected ViewingSlot. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. The Tenant selects an apartment.
+2. The system displays available future viewing slots.
+3. The Tenant selects a viewing slot and submits a request.
+4. The system checks that the selected slot is in the future and has no active viewing request.
+5. The system creates a ViewingRequest with the Requested status.
+6. The system displays the request identifier and its status to the Tenant.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
+- **2a.** No viewing slots are available:
+  The system informs the Tenant that no viewing slots are available. The use case ends.
 
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+- **4a.** The selected slot already has an active viewing request:
+  The system rejects the request and informs the Tenant that the slot is unavailable. No new request is stored. The use case ends.
+
+- **4b.** The selected slot is in the past:
+  The system rejects the request and asks the Tenant to select a future slot. The use case continues at step 2.
+
+**Words used above.**
+
+- ViewingRequest — a request submitted by a Tenant to view an apartment.
+- ViewingSlot — a scheduled time interval for viewing an apartment.
+- Active request — a request with the Requested or Confirmed status.
