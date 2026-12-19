@@ -1,15 +1,14 @@
-# Name of Your System
+# Apartment Viewings
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Apartment Viewings is a system for organizing apartment viewings between tenants and landlords. Tenants can browse available apartments, select a suitable time and submit a viewing request. Landlords can confirm or reject requests, while an external Calendar Service helps organize appointments. The system replaces manual scheduling through phone calls and messages, reducing double bookings and misunderstandings.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Мальованчук Юліанна, ІПЗ-32 |
+| **Roles** | Tenant, Landlord |
+| **Main use case** | Request Viewing |
+| **Entity with a life cycle** | ViewingRequest: Requested, Confirmed, Rejected, Cancelled, Completed |
+| **External system** | Calendar Service |
 
 ## Labs
 
@@ -30,7 +29,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | Only one active viewing request (Requested or Confirmed) is allowed per apartment time slot. |
+| BR-2 | A viewing request can be cancelled only before the scheduled viewing starts. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
