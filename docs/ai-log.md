@@ -43,3 +43,14 @@ AI assisted with drafting the behavioral models. I added the diagrams to GitHub 
 | **What I rejected, and why** | Application-only availability checks were not selected because concurrent requests could cause double bookings. |
 
 AI assisted with drafting the architecture and ADR. I rendered the model using Structurizr Playground and uploaded the exported diagrams.
+
+## Lab 5 — 19.12.2026
+
+| Field | Content |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Implement the Request Viewing use case using Python and SQLite, prepare automated tests and compare the code with the models. |
+| **What I accepted** | The API implementation, database schema, transition table and automated tests. |
+| **What I rejected, and why** | Full frontend and real calendar integration were left outside the prototype scope to focus on the main use case. |
+
+AI generated the implementation, tests and draft documentation. I uploaded the files to GitHub, ran all 15 tests on my Mac and manually checked request creation, error handling and persistence after restarting the server.
