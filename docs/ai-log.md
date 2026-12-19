@@ -1,16 +1,12 @@
 # AI log
 
-One short entry per lab — a few honest lines are enough.
-If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
-Never give an AI tool passwords, keys or other people's personal data.
+## Lab 1 — 19.12.2026
 
-## Lab 1 — TODO: date
-
-| | |
+| Field | Content |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
+| **Tool** | ChatGPT |
+| **What I asked** | Help with the system description, business rules, PlantUML diagram and use case specification for Apartment Viewings. |
+| **What I accepted** | Suggested actors, use cases, viewing request states and business rules. I rendered the diagram using PlantUML and checked its display on GitHub. |
+| **What I rejected, and why** | The initial suggestion to use BeautyBook because my selected variant is Apartment Viewings. |
 
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+AI assisted with drafting the models and their descriptions. I edited the starter files, published them and checked the result on GitHub.
