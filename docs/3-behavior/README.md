@@ -1,77 +1,107 @@
 # Lab 3 — Behavior
 
-## Sequence diagram: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the one you specified in Lab 1. -->
+## Sequence diagram: UC2 Request Viewing
 
 ```mermaid
 sequenceDiagram
-    actor User as Role One
+    actor Tenant
     participant Web as Web App
     participant API
     participant DB as Database
 
-    User->>Web: do something
-    Web->>API: POST /things
-    API->>DB: read what the rule needs
-    DB-->>API: rows
-    alt the rule says no
-        API-->>Web: 409 Conflict, with the reason
-        Web-->>User: shows the reason
-    else it is allowed
-        API->>DB: insert the thing
-        DB-->>API: saved
-        API-->>Web: 201 Created, with the thing
-        Web-->>User: shows the result
+    Tenant->>Web: Select apartment
+    Web->>API: GET /apartments/{id}/slots
+    API->>DB: Find available future viewing slots
+    DB-->>API: List of viewing slots
+    API-->>Web: 200 OK with slots
+
+    alt No available slots
+        Web-->>Tenant: No viewing slots available
+    else Available slots exist
+        Web-->>Tenant: Display available slots
+        Tenant->>Web: Select slot and submit request
+        Web->>API: POST /viewing-requests
+        API->>DB: Check selected slot and active requests
+        DB-->>API: Slot details and request status
+
+        alt Slot already occupied
+            API-->>Web: 409 Conflict
+            Web-->>Tenant: Slot unavailable
+        else Slot is in the past
+            API-->>Web: 422 Unprocessable Entity
+            Web-->>Tenant: Select a future slot
+        else Slot is available
+            API->>DB: Insert ViewingRequest as Requested
+            DB-->>API: Saved request
+            API-->>Web: 201 Created with request
+            Web-->>Tenant: Display request ID and status
+        end
     end
 ```
 
-How it follows the use case:
+In extension 4b, the Tenant returns to the slot selection and requests the available slots again.
+
+### How it follows the use case
 
 | Use case | In the diagram |
 |---|---|
-| steps _TODO_ | _TODO: which messages_ |
-| extension _TODO_ | _TODO: which branch of `alt`_ |
+| Step 1 | Tenant selects an apartment. |
+| Step 2 | API queries Database and returns available slots. |
+| Step 3 | Tenant selects a slot and submits POST /viewing-requests. |
+| Step 4 | API checks the selected slot and active requests. |
+| Step 5 | Database stores the ViewingRequest with Requested status. |
+| Step 6 | Web App displays the request identifier and status. |
+| Extension 2a | No available slots branch. |
+| Extension 4a | Slot already occupied, 409 Conflict. |
+| Extension 4b | Slot is in the past, 422 Unprocessable Entity. |
 
-## State machine: SecondClass
-
-<!-- Replace SecondClass with the name of YOUR entity with a life cycle. -->
+## State machine: ViewingRequest
 
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> StateOne : create
-    StateOne --> StateTwo : eventOne [guard] / effect
-    StateOne --> StateFour : eventTwo
-    StateTwo --> StateThree : eventThree
-    StateThree --> [*]
-    StateFour --> [*]
+
+    [*] --> Requested : request [future and free slot]
+
+    Requested --> Confirmed : confirm [before slot start] / add calendar event
+    Requested --> Rejected : rejectViewing / release slot
+    Requested --> Cancelled : cancel [before slot start] / release slot
+
+    Confirmed --> Cancelled : cancel [before slot start] / remove calendar event
+    Confirmed --> Completed : complete [after slot end]
+
+    Rejected --> [*]
+    Cancelled --> [*]
+    Completed --> [*]
 ```
 
-The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
+The states match the ViewingRequestStatus enumeration in the [class diagram](../2-structure/README.md).
 
 ## State-event table
 
-Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an
-error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state).
-No cell stays empty.
+| State / Event | confirm | rejectViewing | cancel | complete |
+|---|---|---|---|---|
+| Requested | Confirmed, if before slot start; otherwise reject | Rejected | Cancelled, if before slot start; otherwise reject | reject |
+| Confirmed | reject | reject | Cancelled, if before slot start; otherwise reject | Completed, if after slot end; otherwise reject |
+| Rejected | reject | reject | reject | reject |
+| Cancelled | reject | reject | reject | reject |
+| Completed | reject | reject | reject | reject |
 
-| State \ Event | eventOne | eventTwo | eventThree |
-|---|---|---|---|
-| **StateOne** | → StateTwo, if the guard holds; else reject | → StateFour | _TODO_ |
-| **StateTwo** | _TODO_ | _TODO_ | → StateThree |
-| **StateThree** | _TODO_ | _TODO_ | _TODO_ |
-| **StateFour** | _TODO_ | _TODO_ | _TODO_ |
+Rejected, Cancelled and Completed are final states.
 
 ## Findings
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | _TODO: State × event_ | _TODO: what you had not thought about_ | _TODO: what you decided, and what you changed in the diagram_ |
+| F1 | Requested × confirm | A request could be confirmed after the scheduled viewing has already started. | Add the guard "before slot start" to the confirmation transition. |
+| F2 | Cancelled × confirm | A landlord may attempt to confirm a request that the tenant has already cancelled. | Reject the operation. The current state must be checked before every transition. |
+| F3 | Confirmed × cancel | Cancelling a confirmed request must also remove its calendar appointment. | Allow cancellation before the slot starts and remove the calendar event. |
 
-## Tests that follow from the model (optional now — you automate at least one in Lab 5)
+## Tests that follow from the model
 
 | Test | Events | Expected | Covers |
 |---|---|---|---|
-| TC1 | _TODO_ | _TODO_ | the main path |
-| TC2 | _TODO_ | _TODO_ | a "reject" cell |
+| TC1 | request, confirm before start, complete after end | Completed | Main path |
+| TC2 | request, cancel before start, confirm | Cancelled; confirmation rejected | Invalid transition |
+| TC3 | request, confirm before start, cancel after start | Confirmed; cancellation rejected | Time guard |
+| TC4 | request, rejectViewing | Rejected | Rejection path |
