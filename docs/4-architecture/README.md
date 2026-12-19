@@ -1,7 +1,7 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is defined in [workspace.dsl](workspace.dsl).
+Both diagrams are exported from the same Structurizr DSL model.
 
 ## System context view
 
@@ -13,22 +13,22 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript | Displays apartments, available viewing slots and viewing requests. |
+| **API** | Python | Processes requests, validates business rules and manages state transitions. |
+| **Database** | SQLite | Stores tenants, landlords, apartments, viewing slots and viewing requests. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Prevent double bookings using database constraints
 
-**Status:** accepted
+**Status:** Accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** Two tenants may request the same viewing slot at nearly the same time. Business rule BR-1 requires that only one active viewing request exists per slot.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** The API checks slot availability inside a database transaction. SQLite uses a partial unique index to prevent multiple active requests for the same viewing slot.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- Positive: Prevents double bookings even when requests arrive concurrently.
+- Positive: Keeps viewing data consistent and persistent.
+- Negative: SQLite allows only one writer at a time, which may limit performance under heavy load.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Checking availability only in the application was rejected because concurrent requests could pass the same availability check before either request is saved.
