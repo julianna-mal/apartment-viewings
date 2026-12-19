@@ -32,3 +32,14 @@ AI assisted with drafting the models. I added them to the repository and checked
 | **What I rejected, and why** | Allowing confirmation after cancellation was rejected because a cancelled request is a final state. |
 
 AI assisted with drafting the behavioral models. I added the diagrams to GitHub and checked their rendering.
+
+## Lab 4 — 19.12.2026
+
+| Field | Content |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Help with the Structurizr DSL model and architecture decision record. |
+| **What I accepted** | Web App, Python API, SQLite Database and external Calendar Service. |
+| **What I rejected, and why** | Application-only availability checks were not selected because concurrent requests could cause double bookings. |
+
+AI assisted with drafting the architecture and ADR. I rendered the model using Structurizr Playground and uploaded the exported diagrams.
