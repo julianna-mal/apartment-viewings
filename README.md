@@ -31,5 +31,9 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 |---|---|
 | BR-1 | Only one active viewing request (Requested or Confirmed) is allowed per apartment time slot. |
 | BR-2 | A viewing request can be cancelled only before the scheduled viewing starts. |
+| BR-3 | A viewing request can be created only for a future viewing slot. |
+| BR-4 | A viewing request can be confirmed only before the scheduled viewing starts. |
+| BR-5 | A confirmed viewing can be completed only after the scheduled viewing ends. |
+| BR-6 | Confirming a viewing creates a calendar event; cancelling a confirmed viewing removes it. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
