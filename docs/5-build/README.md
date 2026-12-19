@@ -12,7 +12,7 @@ UC2 **Request Viewing** was implemented from a local JSON/HTTP API call down to 
 | `tests/test_viewings.py` | Domain tests for success, refusals, state transitions, persistence and concurrent requests | Labs 1–3; Lab 4 ADR |
 | `tests/test_api.py` | HTTP tests with a temporary SQLite database and server restart | Lab 3 sequence diagram |
 
-## How to run it
+## Python 3.9.6 or later
 
 Requirements: Python 3.10 or later. All dependencies come from the Python standard library. Run the following commands from the repository root on macOS or Linux.
 
@@ -147,3 +147,19 @@ Every difference has a decision: fix the code, fix the model, or accept it with 
 
 **What the comparison showed.** The core Request Viewing flow, domain names, database relations, guarded transitions and slot-conflict constraint agree with the models. The prototype deliberately leaves out the browser interface, production authentication and actual external calendar integration, so the differences are recorded rather than treating those features as implemented. The tests demonstrate persistence, rejection of invalid requests and protection against double booking of the same ViewingSlot.
 
+## Actual execution results
+
+Test date: 19.12.2026
+Environment: macOS, Python 3.9.6, SQLite.
+
+| Check | Actual result |
+|---|---|
+| Automated tests | 15/15 passed in 1.669 seconds |
+| Available viewing slots | 200 OK |
+| Request creation | 201 Created |
+| Duplicate booking | 409 Conflict |
+| Past viewing slot | 422 Unprocessable Entity |
+| Persistence after server restart | 200 OK, request ID 1, status Requested |
+
+All automated tests and manual API checks were successful.
+The viewing request remained stored after restarting the server.
