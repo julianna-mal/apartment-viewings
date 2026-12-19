@@ -10,3 +10,14 @@
 | **What I rejected, and why** | The initial suggestion to use BeautyBook because my selected variant is Apartment Viewings. |
 
 AI assisted with drafting the models and their descriptions. I edited the starter files, published them and checked the result on GitHub.
+
+## Lab 2 — 19.12.2026
+
+| Field | Content |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Help with the class diagram, ERD and their mapping based on Lab 1. |
+| **What I accepted** | Five domain classes, their attributes, relationships, status enumeration and corresponding database tables. |
+| **What I rejected, and why** | A direct apartment_id in viewing_requests was not used because the apartment can already be identified through the viewing slot. |
+
+AI assisted with drafting the models. I added them to the repository and checked their rendering on GitHub.
