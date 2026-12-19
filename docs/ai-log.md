@@ -21,3 +21,14 @@ AI assisted with drafting the models and their descriptions. I edited the starte
 | **What I rejected, and why** | A direct apartment_id in viewing_requests was not used because the apartment can already be identified through the viewing slot. |
 
 AI assisted with drafting the models. I added them to the repository and checked their rendering on GitHub.
+
+## Lab 3 — 19.12.2026
+
+| Field | Content |
+|---|---|
+| **Tool** | ChatGPT |
+| **What I asked** | Help with the sequence diagram, state machine and state-event table for Request Viewing. |
+| **What I accepted** | Five request states, guarded transitions, alternative scenarios and suggested test cases. |
+| **What I rejected, and why** | Allowing confirmation after cancellation was rejected because a cancelled request is a final state. |
+
+AI assisted with drafting the behavioral models. I added the diagrams to GitHub and checked their rendering.
